@@ -29,7 +29,50 @@ To create an **abstract class** named `Shape` with an **abstract method** `calcu
 ---
 
 ## 💻 Program
+```
+from abc import ABC, abstractmethod
+import math
+
+
+class Shape(ABC):
+    """Abstract base class for all shapes."""
+
+    @abstractmethod
+    def calculate_area(self):
+        """Every subclass must implement this method."""
+        pass
+
+
+class Rectangle(Shape):
+    def __init__(self, length=10, breadth=5):
+        self.length = length
+        self.breadth = breadth
+
+    def calculate_area(self):
+        return self.length * self.breadth
+
+
+class Circle(Shape):
+    def __init__(self, radius=7):
+        self.radius = radius
+
+    def calculate_area(self):
+        return math.pi * self.radius ** 2
+
+
+# Create objects and call methods
+rect = Rectangle()
+circ = Circle()
+
+print("Area of Rectangle:", rect.calculate_area())
+print("Area of Circle:", round(circ.calculate_area(), 2))
+```
 
 ## Output
+```
+Area of Rectangle: 50
+Area of Circle: 153.94
+```
 
 ## Result
+The abstract class Shape with the abstract method calculate_area() was implemented successfully in the Rectangle and Circle subclasses, and the program produced the expected areas.
